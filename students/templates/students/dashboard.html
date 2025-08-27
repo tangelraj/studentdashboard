@@ -1,0 +1,29 @@
+<!-- students/templates/students/dashboard.html -->
+{% extends 'students/base.html' %}
+{% block content %}
+<h1>Dashboard</h1>
+<p><strong>Attendance:</strong> {{ attendance_percent }}% ({{ present_days }}/{{ total_days }} days)</p>
+
+
+<h3>Your Grades</h3>
+{% if grades.exists %}
+<table class="table">
+<thead>
+<tr>
+<th>Course</th>
+<th>Score</th>
+</tr>
+</thead>
+<tbody>
+{% for g in grades %}
+<tr>
+<td>{{ g.course }}</td>
+<td>{{ g.score }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% else %}
+<p>No grades available yet.</p>
+{% endif %}
+{% endblock %}
